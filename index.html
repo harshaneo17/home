@@ -353,6 +353,75 @@
             font-size: 0.875em;
             font-style: normal;
         }
+        /* Collapsible blog post: a small triangle that turns when opened */
+        .post {
+            margin-top: 12px;
+        }
+        .post > summary {
+            position: relative;
+            padding-left: 1.4em;
+            cursor: pointer;
+            list-style: none;
+        }
+        .post > summary::-webkit-details-marker {
+            display: none;
+        }
+        .post > summary::before {
+            content: "";
+            position: absolute;
+            left: 0.2em;
+            top: 0.42em;
+            border-style: solid;
+            border-width: 0.35em 0 0.35em 0.55em;
+            border-color: transparent transparent transparent var(--link);
+            transition: transform 0.2s;
+        }
+        .post[open] > summary::before {
+            transform: rotate(90deg);
+        }
+        .post-title {
+            color: var(--link);
+            font-weight: bold;
+        }
+        .post-teaser {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9375rem;
+        }
+        .post-body {
+            margin: 12px 0 0 0.45em;
+            padding-left: 16px;
+            border-left: 3px solid var(--rule);
+        }
+        .post-body h4 {
+            margin: 20px 0 6px;
+            font-size: 1rem;
+        }
+        .entries .post-body p {
+            margin: 0 0 12px;
+        }
+        .post-body ol {
+            margin: 0 0 12px;
+            padding-left: 1.5em;
+        }
+        .post-body li {
+            margin: 0 0 8px;
+        }
+        .post-body figure {
+            margin: 16px 0;
+        }
+        .post-body img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .post-body figcaption {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 0.875rem;
+            font-style: italic;
+        }
         .badge {
             display: inline-block;
             margin-left: 6px;
@@ -491,6 +560,57 @@
                 <li>
                     <h3>Founder &amp; Robotics Engineer · <span class="org">Asimov Labs</span></h3>
                     <p class="meta">India · <time datetime="2017-02">Feb 2017</time> – <time datetime="2018-08">Aug 2018</time></p>
+                    <details class="post" id="why-i-failed-at-starting-a-company">
+                        <summary>
+                            <span class="post-title">Why I Failed at Starting a Company</span>
+                            <span class="post-teaser">Blog post · <time datetime="2026-12-13">13 December 2026</time> · What went wrong with Asimov Labs, the robotics startup I founded at 20 in Hyderabad.</span>
+                        </summary>
+                        <article class="post-body">
+                            <h4>How It Started</h4>
+                            <p>I incorporated a private limited company in February 2017, when I was 20 years old. I turned 21 the following month. From April to July 2017, I worked for a company for ₹15,000 a month. I saved ₹60,000 from that job, and with another ₹40,000 raised by my father, I put ₹1 lakh into the company. I was the one who invested the money. I then worked on a prototype for my company.</p>
+                            <figure>
+                                <picture>
+                                    <source srcset="assets/images/asimov-labs-2018.webp" type="image/webp">
+                                    <img src="assets/images/asimov-labs-2018.jpg" alt="Harsha, face covered by a robot emoji, holding the Asimov Labs prototype robot in front of a task board, Hyderabad, August 2018" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <figcaption>🤖 Me with the Asimov Labs prototype, Hyderabad, August 2018.</figcaption>
+                            </figure>
+                            <p>There were many reasons it failed, so let me put them down one by one.</p>
+
+                            <h4>The Money and the Plan</h4>
+                            <ol>
+                                <li>Lack of money.</li>
+                                <li>My business plan was flawed. I couldn't automate something I knew nothing about (warehouses).</li>
+                                <li>I went home in August 2018 and received a call from my investor saying he didn't know what he was investing in: I didn't have a product, and I didn't have any customer details. The point is, he had known all of this a long time ago. He said I should ask a university for money or get 10 companies to sign a letter saying they were interested. It sounded more like "you'll never do it."</li>
+                            </ol>
+
+                            <h4>Building It Alone</h4>
+                            <ol start="4">
+                                <li>Lack of support from friends or peers (partly my inability to bring someone aboard my team). I had a teammate, but he left me at the start.</li>
+                                <li>My technical skills were not where they needed to be.</li>
+                                <li>I was building it alone, with no one by my side. I woke up in a shared hostel in Hyderabad, paying ₹7,000 for room and food. I never ate. My father always complained about how much money I spent. There were days when I couldn't sleep and had to take a pill to sleep. Bedbugs would bite me. I commuted from Madhapur to Manikonda to fix my robot, and I travelled from Madhapur to wherever I needed to go to pitch to investors. I went to a Microsoft Garage event, where I was humiliated when they asked me, "Where is the robot?" I knew it was at the lab, but I couldn't show them anything. They said, "<i lang="hi-Latn">Woh toh hawa mein baat kar rahe the</i>," in front of everyone, and they all laughed.</li>
+                            </ol>
+
+                            <h4>How I Was Seen</h4>
+                            <ol start="7">
+                                <li>I was thin and not taken seriously (48 kilos, anorexic).</li>
+                                <li>I didn't have a fancy degree from a great university to back my lofty ambitions.</li>
+                                <li>I didn't have social skills or know how to present myself.</li>
+                            </ol>
+
+                            <h4>Pressure from Family</h4>
+                            <ol start="10">
+                                <li>My dad always said, "Apply for government jobs. Enough trials now; you have to get serious. Stop it at once and come back home."</li>
+                                <li>I went to a warehouse robotics convention in Pune in 2018. I stayed at a relative's house and explained to them what I did. Then I went to the event, networked using my ID card, spoke to people, and researched existing products. When I returned home, the relatives called my father, asked why I was doing all this, and told him to just ask me to get a job.</li>
+                            </ol>
+
+                            <h4>Comparisons and Comments</h4>
+                            <ol start="12">
+                                <li>Then Aavishkar 2019 came. I pitched, and they said, "This is what it truly takes to build a product," and showed me another founder's product, from an agri-robot startup in India. We spoke for a bit, and he said he wanted his robots in warehouses. (Today, in 2026, I see his robots have pivoted to farm robots, and media headlines say he was worried about farmers because he read stories about farmer suicides. What a load of BS.)</li>
+                                <li>"Friends" made so many comments, like, "Oh, you want to achieve all that, and you've achieved so little, lol." Some people said it was all the Dunning–Kruger effect. Some said all this experience was useless and nobody cares.</li>
+                            </ol>
+                        </article>
+                    </details>
                 </li>
             </ol>
         </section>
@@ -634,6 +754,16 @@
                     badge.remove();
                 }
             });
+
+            /* Open a collapsed blog post when the page is visited with a link to it. */
+            function openFromHash() {
+                var target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+                if (target && target.tagName === 'DETAILS') {
+                    target.open = true;
+                }
+            }
+            openFromHash();
+            window.addEventListener('hashchange', openFromHash);
         })();
     </script>
 </body>
