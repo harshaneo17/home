@@ -422,6 +422,26 @@
             font-size: 0.875rem;
             font-style: italic;
         }
+        /* Embedded flip-book page, loaded only when its panel is opened */
+        .flipbook-frame {
+            margin: 12px 0 0 0.45em;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--rule);
+        }
+        .flipbook-frame iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            min-height: 420px;
+            border: 0;
+        }
+        .entries .flipbook-link {
+            margin: 8px 0 0 0.45em;
+            font-size: 0.9375rem;
+        }
         .badge {
             display: inline-block;
             margin-left: 6px;
@@ -637,6 +657,16 @@
                     <p class="meta">Energi Offshore Innovation Showcase · <time datetime="2026-05-07">7 May 2026</time></p>
                     <p class="meta">Oceanology International, ExCeL London · <time datetime="2026-03-11">11–12 March 2026</time></p>
                     <p>How AI is making subsea robots more capable offshore. Drawing on my work building perception and autonomy for ROVs and AUVs, the talk covers computer vision for subsea inspection (such as pipeline detection), running deep learning models on the vehicle's own edge hardware, and what it will take to move from remotely operated to more autonomous operations.</p>
+                    <details class="post" id="sut-geoforum-report">
+                        <summary>
+                            <span class="post-title">SUT Big Blue World: Geoforum event report</span>
+                            <span class="post-teaser">Issue 20, December 2026, pages 64–65 · The Society for Underwater Technology's write-up of the 19 November Geoforum in Newcastle, including my talk on using AI to identify seabed infrastructure such as pipelines and platforms.</span>
+                        </summary>
+                        <div class="flipbook-frame">
+                            <iframe data-src="https://publuu.com/flip-book/864160/2745985/page/64?embed=1" title="SUT Big Blue World, Issue 20 (December 2026): OSIG Geoforum event report, pages 64–65" allow="clipboard-write; autoplay; fullscreen" allowfullscreen></iframe>
+                        </div>
+                        <p class="flipbook-link"><a href="https://publuu.com/flip-book/864160/2745985/page/64" target="_blank" rel="noopener">Open the flip-book in a new tab</a></p>
+                    </details>
                 </li>
                 <li>
                     <h3><cite>Developing an AI Diagnostic Tool for Paediatric Distal Radius Fractures</cite></h3>
@@ -761,6 +791,18 @@
                     target.open = true;
                 }
             }
+            /* Load embedded pages only once their panel is opened, so nothing third-party loads up front. */
+            Array.prototype.forEach.call(document.querySelectorAll('details iframe[data-src]'), function (frame) {
+                var panel = frame.closest('details');
+                function load() {
+                    if (panel.open && !frame.getAttribute('src')) {
+                        frame.setAttribute('src', frame.getAttribute('data-src'));
+                    }
+                }
+                panel.addEventListener('toggle', load);
+                load();
+            });
+
             openFromHash();
             window.addEventListener('hashchange', openFromHash);
         })();
